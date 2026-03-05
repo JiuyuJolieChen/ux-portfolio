@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* ── Custom Design Tokens ── */
+@theme {
+  --color-sage-50: #f0f5f2;
+  --color-sage-100: #dce8e0;
+  --color-sage-200: #b9d1c1;
+  --color-sage-300: #96baa2;
+  --color-sage-400: #84b59f;
+  --color-sage-500: #6a9b82;
+  --color-sage-600: #547c68;
+  --color-sage-700: #3f5d4e;
+  --color-sage-800: #2a3e34;
+  --color-sage-900: #151f1a;
+
+  --color-cream: #faf8f5;
+  --color-warm-white: #f5f2ed;
+  --color-charcoal: #2d2d2d;
+  --color-dark: #1a1a1a;
+  --color-muted: #6b7280;
+
+  --font-sans: 'Inter', 'system-ui', sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+}
+
+/* ── Base Styles ── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-dark);
+  }
+
+  ::selection {
+    background-color: var(--color-sage-200);
+    color: var(--color-dark);
+  }
+}
+
+/* ── Utility Classes ── */
+@utility page-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@utility section-spacing {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-sage-500), var(--color-sage-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: var(--color-sage-500);
+    transition: width 0.3s ease;
+  }
+  &:hover::after {
+    width: 100%;
+  }
+}
